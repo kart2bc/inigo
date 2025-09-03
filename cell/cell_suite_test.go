@@ -145,19 +145,22 @@ var _ = AfterEach(func() {
 		if r := recover(); r != nil {
 			fmt.Fprintf(GinkgoWriter, "inigo_announcement_server panic: %v", r)
 		}
-		destroyContainerErrors := helpers.CleanupGarden(gardenClient)
+		fmt.Println("cleaning other processes")
 
-		helpers.StopProcesses(bbsProcess)
 		helpers.StopProcesses(gardenProcess)
+		fmt.Println("clean plumbin")
 		helpers.StopProcesses(plumbing)
 
-		Expect(destroyContainerErrors).To(
-			BeEmpty(),
-			"%d containers failed to be destroyed!",
-			len(destroyContainerErrors),
-		)
 	}()
-	inigo_announcement_server.Stop()
+	destroyContainerErrors := helpers.CleanupGarden(gardenClient)
+	fmt.Println("bbl clean")
+	helpers.StopProcesses(bbsProcess)
+
+	Expect(destroyContainerErrors).To(
+		BeEmpty(),
+		"%d containers failed to be destroyed!",
+		len(destroyContainerErrors),
+	)
 
 })
 
